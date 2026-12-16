@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12">
+  <rect x="0" y="0" width="980" height="580" fill="#f5f7fa"/>
+  <text x="20" y="24" font-size="15" font-weight="700" fill="#151a22">Схема питания и подключения — сторона модуля (плата B)</text>
+
+  <!-- 12V supply -->
+  <rect x="20" y="70" width="170" height="90" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+  <text x="105" y="96" text-anchor="middle" font-weight="700" fill="#151a22">Блок питания 12 В</text>
+  <text x="105" y="114" text-anchor="middle" fill="#151a22">не ниже 1 А</text>
+  <text x="105" y="138" text-anchor="middle" fill="#7a6200">+ 12 В  /  − (GND)</text>
+
+  <!-- DC-DC -->
+  <rect x="320" y="55" width="320" height="140" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+  <text x="480" y="77" text-anchor="middle" font-weight="700" fill="#1f3d17">Модуль питания понижающий DC-DC</text>
+  <text x="480" y="95" text-anchor="middle" fill="#1f3d17">IN 6–27 В  →  OUT 5 В, до 3 А</text>
+  <text x="480" y="113" text-anchor="middle" fill="#1f3d17">контакты: IN+ IN−  ·  OUT+ OUT−</text>
+  <text x="480" y="131" text-anchor="middle" fill="#1f3d17">стрелка на плате: вход → выход</text>
+  <text x="480" y="151" text-anchor="middle" font-size="11" fill="#b45309">IN− ↔ OUT− — перемычка (общий минус)</text>
+  <text x="480" y="177" text-anchor="middle" font-size="11" fill="#2f6b2f">OUT 5 В — только на ESP (не на Nomad)</text>
+
+  <!-- Nomad -->
+  <rect x="700" y="60" width="260" height="100" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+  <text x="830" y="84" text-anchor="middle" font-weight="700" fill="#3d2a00">RadioMaster Nomad Dual</text>
+  <text x="830" y="102" text-anchor="middle" fill="#3d2a00">XT30: + от +12 В, − на GND</text>
+  <text x="830" y="120" text-anchor="middle" fill="#3d2a00">DATA → GPIO4 платы B (напрямую)</text>
+  <text x="830" y="138" text-anchor="middle" fill="#3d2a00">− XT30 = общая земля</text>
+
+  <!-- ESP B -->
+  <rect x="300" y="360" width="400" height="110" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+  <text x="500" y="386" text-anchor="middle" font-weight="700" fill="#0f2747">ESP32-ETH01 — плата B (у модуля)</text>
+  <text x="500" y="406" text-anchor="middle" fill="#0f2747">5V / GND — от OUT+ / OUT− DC-DC (+ конденсатор 100–470 мкФ)</text>
+  <text x="500" y="425" text-anchor="middle" fill="#0f2747">GPIO4 (IO4) ↔ DATA модуля</text>
+  <text x="500" y="444" text-anchor="middle" fill="#0f2747">RJ45 → Ethernet → плата A</text>
+
+  <!-- +12V: supply -> DC-DC IN+ and -> Nomad + -->
+  <line x1="190" y1="90" x2="320" y2="90" stroke="#9a7b00" stroke-width="2"/>
+  <circle cx="255" cy="90" r="3" fill="#9a7b00"/>
+  <polyline points="255,90 255,40 760,40 760,60" fill="none" stroke="#9a7b00" stroke-width="2"/>
+  <text x="430" y="34" text-anchor="middle" font-size="11" fill="#7a6200">+12 В → Nomad (+) и IN+ DC-DC</text>
+
+  <!-- GND: supply -> DC-DC IN- and -> Nomad - -->
+  <line x1="190" y1="125" x2="320" y2="125" stroke="#9a7b00" stroke-width="2"/>
+  <circle cx="240" cy="125" r="3" fill="#9a7b00"/>
+  <polyline points="240,125 240,235 800,235 800,160" fill="none" stroke="#9a7b00" stroke-width="2"/>
+  <text x="560" y="229" text-anchor="middle" font-size="11" fill="#7a6200">− (GND) → Nomad (−) и IN− DC-DC</text>
+
+  <!-- jumper IN- <-> OUT- -->
+  <circle cx="300" cy="125" r="3" fill="#b45309"/>
+  <polyline points="300,125 300,205 470,205 470,195" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="385" y="199" text-anchor="middle" font-size="10.5" fill="#b45309">перемычка IN− ↔ OUT−</text>
+
+  <!-- DC-DC OUT -> ESP -->
+  <line x1="520" y1="195" x2="520" y2="360" stroke="#3c8a3c" stroke-width="2.5"/>
+  <line x1="470" y1="195" x2="470" y2="360" stroke="#3c8a3c" stroke-width="2.5"/>
+  <text x="528" y="300" font-size="11" fill="#2f6b2f">OUT+ → 5V</text>
+  <text x="462" y="300" text-anchor="end" font-size="11" fill="#2f6b2f">OUT− → GND</text>
+
+  <!-- DATA direct -->
+  <polyline points="860,160 860,300 720,300 720,415 700,415" fill="none" stroke="#6c8ebf" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="790" y="294" text-anchor="middle" font-size="11" fill="#3b5b8a">DATA → GPIO4 (IO4) напрямую</text>
+
+  <!-- GND note -->
+  <rect x="20" y="482" width="940" height="30" rx="6" fill="#f5f5f5" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="490" y="502" text-anchor="middle" fill="#333">Общая земля: − блока = XT30− (GND Nomad) = IN− DC-DC = (перемычка) = OUT− = GND ESP B</text>
+
+  <text x="20" y="534" fill="#51607a" font-size="11">Просадка питания: rateLineRx на B ~0, LinkStats upLQ = 0 %, на A растут defers (Ethernet исправен, drops = 0). Блок 12 В ≥1 А — для 100–250 мВт; на 1 Вт Nomad до ~2 А. Антенны накручены всегда.</text>
+  <text x="20" y="556" fill="#2f6b2f" font-size="11">Также подходит: Mini560 PRO (Mini-560 PRO) 5 В — вход 7–32 В (у части плат 6.5–32 В), до 3 А длительно (до 5 А с охлаждением), Uвх − Uвых ≥ 2 В.</text>
+</svg>

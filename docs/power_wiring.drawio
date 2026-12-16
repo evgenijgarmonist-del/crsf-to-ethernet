@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="power-wiring" name="Питание — сторона модуля (B)">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Схема питания и подключения — сторона модуля (плата B)" style="text;html=1;fontSize=16;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="700" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="src" value="&lt;b&gt;Блок питания 12 В&lt;/b&gt;&lt;br&gt;не ниже 1 А&lt;br&gt;+ 12 В / − (GND)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="170" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dcdc" value="&lt;b&gt;Модуль питания понижающий DC-DC&lt;/b&gt;&lt;br&gt;IN 6–27 В → OUT 5 В, до 3 А&lt;br&gt;контакты: IN+ IN−, OUT+ OUT−&lt;br&gt;стрелка на плате: вход → выход&lt;br&gt;&lt;font color=&quot;#b45309&quot;&gt;IN− ↔ OUT− — перемычка (общий минус)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#2f6b2f&quot;&gt;OUT 5 В — только на ESP (не на Nomad)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="320" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="nomad" value="&lt;b&gt;RadioMaster Nomad Dual&lt;/b&gt;&lt;br&gt;XT30: + от +12 В, − на GND&lt;br&gt;DATA → GPIO4 платы B (напрямую)&lt;br&gt;− XT30 = общая земля" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="760" y="70" width="260" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="esp" value="&lt;b&gt;ESP32-ETH01 — плата B (у модуля)&lt;/b&gt;&lt;br&gt;5V / GND — от OUT+ / OUT− DC-DC (+ конденсатор 100–470 мкФ)&lt;br&gt;GPIO4 (IO4) ↔ DATA модуля&lt;br&gt;RJ45 → Ethernet → плата A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="420" width="420" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="+12 В → IN+" style="endArrow=none;html=1;strokeColor=#9a7b00;strokeWidth=2;" edge="1" parent="1" source="src" target="dcdc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="− (GND) → IN−" style="endArrow=none;html=1;strokeColor=#9a7b00;strokeWidth=2;" edge="1" parent="1" source="src" target="dcdc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="+12 В → Nomad (+)" style="endArrow=none;html=1;strokeColor=#9a7b00;strokeWidth=2;" edge="1" parent="1" source="src" target="nomad">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="− (GND) → Nomad (−)" style="endArrow=none;html=1;strokeColor=#9a7b00;strokeWidth=2;" edge="1" parent="1" source="src" target="nomad">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="jmp" value="перемычка IN− ↔ OUT−" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=2.5;fontColor=#b45309;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="230" as="sourcePoint"/>
+            <mxPoint x="500" y="230" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="OUT+ → 5V, OUT− → GND (только ESP)" style="endArrow=none;html=1;strokeColor=#3c8a3c;strokeWidth=2.5;fontColor=#2f6b2f;" edge="1" parent="1" source="dcdc" target="esp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="DATA → GPIO4 (IO4) напрямую" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=2;dashed=1;fontColor=#3b5b8a;" edge="1" parent="1" source="esp" target="nomad">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="gnd" value="Общая земля: − блока = XT30− (GND Nomad) = IN− DC-DC = (перемычка) = OUT− = GND ESP B — всё соединено" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="980" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="notes" value="Просадка питания: rateLineRx на B ~0, LinkStats upLQ = 0 %, на A растут defers (Ethernet исправен, drops = 0). Блок 12 В ≥1 А — для 100–250 мВт; на 1 Вт Nomad до ~2 А. Антенны накручены всегда, без антенн модуль не включать. Также подходит Mini560 PRO 5 В (вход 7–32 В, до 3 А длительно)." style="text;html=1;whiteSpace=wrap;fontSize=12;align=left;fontColor=#51607a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="980" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

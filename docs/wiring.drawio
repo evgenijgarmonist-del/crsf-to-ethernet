@@ -1,0 +1,34 @@
+<mxfile>
+  <diagram id="8IlOvdxu9iMoAjbWbfEX" name="Page-1">
+    <mxGraphModel dx="1460" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="780" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+
+<mxCell id="n1" value="CRSF идёт по одному проводу DATA (half-duplex). ESP32-ETH01 переключает GPIO4 между приёмом и передачей и начинает передачу только после паузы тишины (250 мкс), поэтому не мешает пульту и модулю." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="30" width="650" height="60" as="geometry"/></mxCell>
+<mxCell id="n2" value="Скорость CRSF: 115200 / 400000 / 921600 бод. Одинаковая на обеих платах и в EdgeTX: External RF → CRSF → Baud Rate." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="720" y="30" width="690" height="60" as="geometry"/></mxCell>
+<mxCell id="n3" value="DATA ↔ IO4 (GPIO4), GND ↔ GND. Земли всех устройств соединить. TX0/RX0 (GPIO1/3) — USB-UART 115200: прошивка (IO0 на GND) и лог." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="700" width="650" height="60" as="geometry"/></mxCell>
+<mxCell id="n4" value="Веб-панель: http://&lt;IP платы&gt; — логин root, пароль 1234. Связь плат: UDP broadcast 4210 или TCP сервер ↔ клиент." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="720" y="700" width="690" height="60" as="geometry"/></mxCell>
+
+<mxCell id="d1" value="&lt;b&gt;Пульт RadioMaster TX12&lt;/b&gt;&lt;br&gt;&lt;br&gt;Разъём модуля:&lt;br&gt;• DATA (S.Port / сигнал)&lt;br&gt;• GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="230" width="190" height="130" as="geometry"/></mxCell>
+<mxCell id="d2" value="&lt;b&gt;ESP32-ETH01 №1&lt;/b&gt; (у пульта)&lt;br&gt;&lt;br&gt;• IO4 (GPIO4) — линия DATA&lt;br&gt;• GND — земля&lt;br&gt;• 5V / USB — питание 5 В&lt;br&gt;• TX0 / RX0 — USB-UART, лог 115200&lt;br&gt;• RJ45 — Ethernet 100 Мбит/с" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="330" y="140" width="250" height="300" as="geometry"/></mxCell>
+<mxCell id="d3" value="&lt;b&gt;Ethernet&lt;/b&gt;&lt;br&gt;свитч / роутер&lt;br&gt;(одна подсеть)&lt;br&gt;&lt;br&gt;UDP 4210 (broadcast)&lt;br&gt;или TCP сервер ↔ клиент" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;" vertex="1" parent="1"><mxGeometry x="650" y="225" width="200" height="140" as="geometry"/></mxCell>
+<mxCell id="d4" value="&lt;b&gt;ESP32-ETH01 №2&lt;/b&gt; (у модуля)&lt;br&gt;&lt;br&gt;• IO4 (GPIO4) — линия DATA&lt;br&gt;• GND — земля&lt;br&gt;• 5V / USB — питание 5 В&lt;br&gt;• TX0 / RX0 — USB-UART, лог 115200&lt;br&gt;• RJ45 — Ethernet 100 Мбит/с" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="920" y="140" width="250" height="300" as="geometry"/></mxCell>
+<mxCell id="d5" value="&lt;b&gt;Модуль RadioMaster Nomad Dual&lt;/b&gt;&lt;br&gt;&lt;br&gt;Разъём модуля:&lt;br&gt;• DATA (S.Port / сигнал)&lt;br&gt;• GND&lt;br&gt;• VCC — не подключать к ESP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1240" y="230" width="190" height="140" as="geometry"/></mxCell>
+
+<mxCell id="p1" value="Питание платы: USB или БП 5 В (5V / GND)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1"><mxGeometry x="330" y="520" width="250" height="50" as="geometry"/></mxCell>
+<mxCell id="p2" value="Питание платы: USB или БП 5 В (5V / GND)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1"><mxGeometry x="920" y="520" width="250" height="50" as="geometry"/></mxCell>
+<mxCell id="p3" value="Питание Nomad: XT30, 6–16.8 В (или VCC отсека пульта; не от ESP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1180" y="470" width="250" height="60" as="geometry"/></mxCell>
+
+<mxCell id="e1" value="DATA → IO4&lt;br&gt;GND → GND" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;labelPlacement=auto;" edge="1" parent="1" source="d1" target="d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="RJ45 → Ethernet 100 Мбит/с" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;labelPlacement=auto;" edge="1" parent="1" source="d2" target="d3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="Ethernet 100 Мбит/с" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;labelPlacement=auto;" edge="1" parent="1" source="d3" target="d4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="IO4 → DATA&lt;br&gt;GND → GND" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;labelPlacement=auto;" edge="1" parent="1" source="d4" target="d5"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+<mxCell id="pe1" value="5 В / GND" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#9a7b00;fontSize=11;labelBackgroundColor=#ffffff;startArrow=open;endArrow=open;labelPlacement=auto;" edge="1" parent="1" source="d2" target="p1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pe2" value="5 В / GND" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#9a7b00;fontSize=11;labelBackgroundColor=#ffffff;startArrow=open;endArrow=open;labelPlacement=auto;" edge="1" parent="1" source="d4" target="p2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pe3" value="питание" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#9a7b00;fontSize=11;labelBackgroundColor=#ffffff;startArrow=open;endArrow=open;labelPlacement=auto;" edge="1" parent="1" source="d5" target="p3"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

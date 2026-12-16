@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-size="12">
+  <rect x="0" y="0" width="960" height="530" fill="#f5f7fa"/>
+  <text x="20" y="26" font-size="15" font-weight="700" fill="#151a22">Схема питания и подключения — сторона пульта (плата A)</text>
+
+  <!-- TX12 -->
+  <rect x="20" y="60" width="220" height="100" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+  <text x="130" y="84" text-anchor="middle" font-weight="700" fill="#151a22">Пульт TX12 — модульный отсек</text>
+  <text x="130" y="103" text-anchor="middle" fill="#3d2a00">контакт питания: +Vbat</text>
+  <text x="130" y="121" text-anchor="middle" fill="#3d2a00">(~6.4–8.4 В, 2S 18650)</text>
+  <text x="130" y="139" text-anchor="middle" fill="#3d2a00">GND пульта · DATA (CRSF)</text>
+
+  <!-- DC-DC -->
+  <rect x="330" y="45" width="310" height="125" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+  <text x="485" y="68" text-anchor="middle" font-weight="700" fill="#1f3d17">Модуль питания понижающий DC-DC</text>
+  <text x="485" y="87" text-anchor="middle" fill="#1f3d17">IN 6–27 В  →  OUT 5 В, до 3 А</text>
+  <text x="485" y="105" text-anchor="middle" fill="#1f3d17">площадки: IN+ / IN−  ·  OUT+ / OUT−</text>
+  <text x="485" y="123" text-anchor="middle" fill="#1f3d17">стрелка на плате: вход → выход</text>
+  <text x="485" y="149" text-anchor="middle" font-size="11" fill="#2f6b2f">OUT 5 В — только на ESP (не на пульт)</text>
+
+  <!-- ESP A -->
+  <rect x="330" y="290" width="380" height="110" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+  <text x="520" y="316" text-anchor="middle" font-weight="700" fill="#0f2747">ESP32-ETH01 — плата A (у пульта)</text>
+  <text x="520" y="336" text-anchor="middle" fill="#0f2747">5V / GND — от OUT+ / OUT− DC-DC (+ конденсатор 100–470 мкФ)</text>
+  <text x="520" y="355" text-anchor="middle" fill="#0f2747">GPIO4 (IO4) ↔ DATA пульта (CRSF)</text>
+  <text x="520" y="374" text-anchor="middle" fill="#0f2747">RJ45 → Ethernet → плата B</text>
+
+  <!-- contacts from bay to DC-DC -->
+  <line x1="240" y1="78" x2="330" y2="78" stroke="#9a7b00" stroke-width="2"/>
+  <text x="285" y="72" text-anchor="middle" font-size="11" fill="#7a6200">IN+</text>
+  <line x1="240" y1="104" x2="330" y2="104" stroke="#9a7b00" stroke-width="2"/>
+  <text x="285" y="120" text-anchor="middle" font-size="11" fill="#7a6200">IN−</text>
+
+  <!-- DC-DC OUT -> ESP -->
+  <line x1="485" y1="170" x2="485" y2="290" stroke="#3c8a3c" stroke-width="2.5"/>
+  <line x1="510" y1="170" x2="510" y2="290" stroke="#3c8a3c" stroke-width="2.5"/>
+  <text x="520" y="238" font-size="11" fill="#2f6b2f">OUT+ → 5V</text>
+  <text x="520" y="256" font-size="11" fill="#2f6b2f">OUT− → GND</text>
+
+  <!-- DATA direct -->
+  <polyline points="240,140 760,140 760,345 710,345" fill="none" stroke="#6c8ebf" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="500" y="134" text-anchor="middle" font-size="11" fill="#3b5b8a">DATA (CRSF) → GPIO4 (IO4) напрямую</text>
+
+  <!-- GND note -->
+  <rect x="20" y="425" width="920" height="32" rx="6" fill="#f5f5f5" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="480" y="445" text-anchor="middle" fill="#333">Общая земля: GND пульта = IN− DC-DC = OUT− DC-DC = GND ESP A</text>
+
+  <text x="20" y="480" fill="#51607a" font-size="11">Питание отсека: включён внешний модуль (CRSF) / питание модульного отсека. Модуль DC-DC тот же: IN 6–27 В, OUT 5 В, до 3 А.</text>
+  <text x="20" y="508" fill="#2f6b2f" font-size="11">Также подходит: Mini560 PRO (Mini-560 PRO) 5 В — вход 7–32 В (у части плат 6.5–32 В), до 3 А длительно. На разряженной 2S (6.4–7 В) версии с входом от 7 В запаса не хватит.</text>
+</svg>
